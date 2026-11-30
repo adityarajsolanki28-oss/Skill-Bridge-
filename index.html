@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillBridge - Smart Opportunity Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">Skill<span>Bridge</span></div>
+
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#skills">Skills</a>
+        <a href="#opportunities">Opportunities</a>
+        <a href="#how-it-works">How It Works</a>
+    </div>
+
+    <button class="profile-btn" onclick="openProfile()">👤 My Profile</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <div class="badge">🚀 Smart Skill-Based Matching</div>
+
+        <h1>Find Opportunities That<br><span>Match Your Skills.</span></h1>
+
+        <p>
+            SkillBridge analyzes your skills, interests and profile
+            to recommend the most relevant jobs, internships,
+            courses and hackathons.
+        </p>
+
+        <div class="hero-buttons">
+            <button class="primary-btn" onclick="document.getElementById('skills').scrollIntoView({behavior:'smooth'})">
+                Find My Matches →
+            </button>
+
+            <button class="secondary-btn" onclick="openProfile()">
+                Build My Profile
+            </button>
+        </div>
+    </div>
+
+    <div class="hero-card">
+        <div class="match-card">
+            <div class="match-top">
+                <span>🎯 Recommended for You</span>
+                <strong>92%</strong>
+            </div>
+
+            <h3>Frontend Developer Intern</h3>
+            <p>TechNova Solutions • Remote</p>
+
+            <div class="mini-skills">
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>JavaScript</span>
+                <span>React</span>
+            </div>
+
+            <div class="match-line">
+                <div></div>
+            </div>
+
+            <small>Excellent skill match</small>
+        </div>
+    </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+    <div>
+        <strong>20+</strong>
+        <span>Opportunities</span>
+    </div>
+    <div>
+        <strong>10+</strong>
+        <span>Skills</span>
+    </div>
+    <div>
+        <strong>4</strong>
+        <span>Opportunity Types</span>
+    </div>
+    <div>
+        <strong>100%</strong>
+        <span>Personalized</span>
+    </div>
+</section>
+
+<!-- DASHBOARD -->
+<section class="section dashboard-section" id="dashboard">
+    <div class="section-heading">
+        <span class="section-label">YOUR DASHBOARD</span>
+        <h2>Your Personalized Career Dashboard</h2>
+        <p>Everything important about your SkillBridge journey in one place.</p>
+    </div>
+
+    <div class="dashboard-grid">
+
+        <div class="profile-card">
+            <div class="profile-head">
+                <div class="avatar" id="profileAvatar">👤</div>
+                <div>
+                    <h3 id="profileName">Your Name</h3>
+                    <p id="profileEducation">Complete your profile</p>
+                </div>
+            </div>
+
+            <div class="profile-location" id="profileLocation">
+                📍 Add your location
+            </div>
+
+            <div class="progress-info">
+                <span>Profile Completion</span>
+                <strong id="profilePercent">0%</strong>
+            </div>
+
+            <div class="progress">
+                <div id="profileProgressBar"></div>
+            </div>
+
+            <button class="outline-btn" onclick="openProfile()">Edit Profile</button>
+        </div>
+
+        <div class="dashboard-stat">
+            <div class="stat-icon">🧠</div>
+            <h4>Your Skills</h4>
+            <strong id="profileSkillCount">0</strong>
+            <p>Skills added to profile</p>
+        </div>
+
+        <div class="dashboard-stat">
+            <div class="stat-icon">🎯</div>
+            <h4>Best Match</h4>
+            <strong id="profileBestMatch">0%</strong>
+            <p>Highest opportunity match</p>
+        </div>
+
+        <div class="dashboard-stat">
+            <div class="stat-icon">⭐</div>
+            <h4>Saved</h4>
+            <strong id="savedCount">0</strong>
+            <p>Saved opportunities</p>
+        </div>
+
+    </div>
+
+    <!-- TOP RECOMMENDATIONS -->
+    <div class="recommendation-box">
+        <div>
+            <span class="section-label">SMART RECOMMENDATIONS</span>
+            <h3>🔥 Top Opportunities For You</h3>
+            <p id="recommendationText">
+                Select your skills to get personalized recommendations.
+            </p>
+        </div>
+
+        <button class="primary-btn" onclick="findMatches()">Update Matches</button>
+    </div>
+
+    <div class="top-matches" id="topMatches"></div>
+</section>
+
+<!-- SKILLS -->
+<section class="section" id="skills">
+    <div class="section-heading">
+        <span class="section-label">STEP 1</span>
+        <h2>Tell Us Your Skills</h2>
+        <p>Select the skills you already know.</p>
+    </div>
+
+    <div class="skill-options">
+        <button class="skill" data-skill="HTML" onclick="toggleSkill(this)">HTML</button>
+        <button class="skill" data-skill="CSS" onclick="toggleSkill(this)">CSS</button>
+        <button class="skill" data-skill="JavaScript" onclick="toggleSkill(this)">JavaScript</button>
+        <button class="skill" data-skill="React" onclick="toggleSkill(this)">React</button>
+        <button class="skill" data-skill="Java" onclick="toggleSkill(this)">Java</button>
+        <button class="skill" data-skill="Python" onclick="toggleSkill(this)">Python</button>
+        <button class="skill" data-skill="C++" onclick="toggleSkill(this)">C++</button>
+        <button class="skill" data-skill="SQL" onclick="toggleSkill(this)">SQL</button>
+        <button class="skill" data-skill="Git" onclick="toggleSkill(this)">Git</button>
+        <button class="skill" data-skill="DSA" onclick="toggleSkill(this)">DSA</button>
+        <button class="skill" data-skill="AI" onclick="toggleSkill(this)">AI</button>
+        <button class="skill" data-skill="Machine Learning" onclick="toggleSkill(this)">Machine Learning</button>
+        <button class="skill" data-skill="Cloud" onclick="toggleSkill(this)">Cloud</button>
+        <button class="skill" data-skill="Linux" onclick="toggleSkill(this)">Linux</button>
+        <button class="skill" data-skill="UI/UX" onclick="toggleSkill(this)">UI/UX</button>
+        <button class="skill" data-skill="Communication" onclick="toggleSkill(this)">Communication</button>
+    </div>
+
+    <div class="skill-bottom">
+        <span><b id="selectedSkillCount">0</b> skills selected</span>
+        <button class="primary-btn" onclick="findMatches()">🎯 Find My Matches</button>
+    </div>
+</section>
+
+<!-- MATCH RESULT -->
+<section class="section result-section" id="result">
+    <div class="result-header">
+        <div>
+            <span class="section-label">YOUR RESULTS</span>
+            <h2 id="matchMessage">Select skills to discover opportunities.</h2>
+        </div>
+
+        <div class="overall-match">
+            <span>Overall Match</span>
+            <strong id="overallMatch">0%</strong>
+        </div>
+    </div>
+
+    <div class="career-recommendation">
+        <div class="career-icon">🚀</div>
+        <div>
+            <span class="section-label">CAREER RECOMMENDATION</span>
+            <h3 id="careerRecommendation">Add your skills to get a career recommendation.</h3>
+            <p id="careerReason">SkillBridge will analyze your strongest skills.</p>
+        </div>
+    </div>
+</section>
+
+<!-- OPPORTUNITIES -->
+<section class="section" id="opportunities">
+    <div class="section-heading">
+        <span class="section-label">STEP 2</span>
+        <h2>Explore Opportunities</h2>
+        <p>Discover opportunities ranked according to your skill match.</p>
+    </div>
+
+    <div class="filters">
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="🔎 Search jobs, internships, skills..."
+        >
+
+        <select id="categoryFilter">
+            <option value="all">All Types</option>
+            <option value="internship">Internships</option>
+            <option value="job">Jobs</option>
+            <option value="course">Courses</option>
+            <option value="hackathon">Hackathons</option>
+        </select>
+
+        <select id="modeFilter">
+            <option value="all">All Modes</option>
+            <option value="Remote">Remote</option>
+            <option value="Hybrid">Hybrid</option>
+            <option value="Online">Online</option>
+            <option value="On-site">On-site</option>
+        </select>
+
+        <select id="matchFilter">
+            <option value="all">All Matches</option>
+            <option value="80">80%+ Match</option>
+            <option value="60">60%+ Match</option>
+            <option value="40">40%+ Match</option>
+        </select>
+    </div>
+
+    <div class="opportunity-grid" id="opportunityGrid"></div>
+</section>
+
+<!-- SKILL GAP -->
+<section class="section skill-gap-section">
+    <div class="section-heading">
+        <span class="section-label">STEP 3</span>
+        <h2>Improve Your Skills</h2>
+        <p>See what skills can improve your chances.</p>
+    </div>
+
+    <div class="skill-gap-box">
+        <div>
+            <h3>📈 Your Skill Gap Analysis</h3>
+            <p>These are the skills appearing frequently in your recommended opportunities.</p>
+        </div>
+
+        <div id="skillGapList" class="gap-list">
+            <span class="empty-gap">Find matches to generate your skill gap.</span>
+        </div>
+    </div>
+</section>
+
+<!-- SAVED -->
+<section class="section saved-section">
+    <div class="section-heading">
+        <span class="section-label">BOOKMARKS</span>
+        <h2>Saved Opportunities</h2>
+        <p>Your shortlisted opportunities.</p>
+    </div>
+
+    <div id="savedOpportunities" class="opportunity-grid"></div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section how-section" id="how-it-works">
+    <div class="section-heading">
+        <span class="section-label">HOW IT WORKS</span>
+        <h2>One Platform. Smarter Opportunities.</h2>
+    </div>
+
+    <div class="steps">
+        <div class="step">
+            <span>01</span>
+            <h3>Create Profile</h3>
+            <p>Add your education, skills and career interests.</p>
+        </div>
+
+        <div class="step">
+            <span>02</span>
+            <h3>Skill Analysis</h3>
+            <p>SkillBridge analyzes your profile and skills.</p>
+        </div>
+
+        <div class="step">
+            <span>03</span>
+            <h3>Smart Matching</h3>
+            <p>Opportunities are ranked based on relevance.</p>
+        </div>
+
+        <div class="step">
+            <span>04</span>
+            <h3>Take Action</h3>
+            <p>Save opportunities and apply to the best ones.</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="logo">Skill<span>Bridge</span></div>
+    <p>Connecting skills with the right opportunities.</p>
+    <small>© 2026 SkillBridge • Hackathon Project</small>
+</footer>
+
+<!-- PROFILE MODAL -->
+<div class="modal" id="profileModal">
+    <div class="modal-content profile-modal">
+        <button class="close-btn" onclick="closeProfile()">×</button>
+
+        <h2>👤 Build Your Profile</h2>
+        <p class="modal-subtitle">Complete your profile for better recommendations.</p>
+
+        <div class="photo-area">
+            <div class="big-avatar" id="profilePhotoPreview">👤</div>
+
+            <label class="upload-btn">
+                📷 Upload Photo
+                <input type="file" id="profilePhoto" accept="image/*">
+            </label>
+        </div>
+
+        <div class="form-grid">
+            <div>
+                <label>Full Name</label>
+                <input id="fullName" placeholder="Your full name">
+            </div>
+
+            <div>
+                <label>Email</label>
+                <input id="email" type="email" placeholder="you@email.com">
+            </div>
+
+            <div>
+                <label>College / University</label>
+                <input id="college" placeholder="Your college">
+            </div>
+
+            <div>
+                <label>Course</label>
+                <input id="course" placeholder="B.Tech / BCA / MCA">
+            </div>
+
+            <div>
+                <label>Year</label>
+                <select id="year">
+                    <option value="">Select year</option>
+                    <option>1st Year</option>
+                    <option>2nd Year</option>
+                    <option>3rd Year</option>
+                    <option>4th Year</option>
+                    <option>Graduate</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Location</label>
+                <input id="location" placeholder="City, State">
+            </div>
+
+            <div>
+                <label>Career Interest</label>
+                <select id="careerInterest">
+                    <option value="">Select career</option>
+                    <option>Frontend Developer</option>
+                    <option>Backend Developer</option>
+                    <option>Full Stack Developer</option>
+                    <option>Java Developer</option>
+                    <option>Python Developer</option>
+                    <option>Data Analyst</option>
+                    <option>AI / ML Engineer</option>
+                    <option>Cloud Engineer</option>
+                    <option>Cyber Security</option>
+                    <option>UI/UX Designer</option>
+                </select>
+            </div>
+
+            <div>
+                <label>GitHub</label>
+                <input id="github" placeholder="GitHub profile URL">
+            </div>
+
+            <div>
+                <label>LinkedIn</label>
+                <input id="linkedin" placeholder="LinkedIn profile URL">
+            </div>
+        </div>
+
+        <label>About You</label>
+        <textarea id="bio" placeholder="Write a short introduction..."></textarea>
+
+        <button class="primary-btn full-btn" onclick="saveProfile()">
+            💾 Save Profile
+        </button>
+    </div>
+</div>
+
+<!-- OPPORTUNITY MODAL -->
+<div class="modal" id="opportunityModal">
+    <div class="modal-content opportunity-modal">
+        <button class="close-btn" onclick="closeOpportunity()">×</button>
+        <div id="opportunityDetail"></div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
